@@ -325,6 +325,10 @@ button{cursor:pointer}
 .pop-target.popped{pointer-events:none;animation:popBurst .16s ease-out forwards}
 @media(max-width:600px){.pop-window{padding:12px}.pop-playfield{height:235px}.pop-screen{min-height:330px}}
 
+.song-row{display:block;width:100%;margin:0 0 8px;padding:11px 12px;border:3px solid var(--deep);background:var(--white);text-align:left;font-weight:900;white-space:pre-wrap}
+.song-row:hover{background:#eee4e5}
+.song-row.current{background:#d9eaf2}
+.lofi-player .track-name{max-width:220px;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -419,11 +423,7 @@ button{cursor:pointer}
   <div class="window" id="music" hidden>
     <div class="titlebar"><span>Music</span><button class="close">×</button></div>
     <div class="window-body music-grid">
-      <div class="music-resting">
-        <div class="album">♫</div>
-        <h2>Music is taking a little break.</h2>
-        <p class="muted">Our little listening corner will be back soon.</p>
-      </div>
+      <div id="songList"></div>
     </div>
   </div>
 
@@ -755,72 +755,48 @@ function spawnBubble(){
 for(let i=0;i<4;i++)setTimeout(spawnBubble,i*2300);
 setInterval(spawnBubble,3000);
 
-/* Our Bubble radio: two original, vocal-free lo-fi chiptune tracks. */
+/* Our Bubble radio. To add a song: upload the file, then add a line to this list. */
 (()=>{
-  const button=document.querySelector('#lofiToggle');
-  const skip=document.querySelector('#lofiSkip');
-  const volume=document.querySelector('#lofiVolume');
-  const label=document.querySelector('.track-name');
-  let ctx=null, master=null, timer=null, step=0, playing=false, trackIndex=0;
-  const uploadedAudio=new Audio('song.m4a');
-  uploadedAudio.preload='metadata';
   const tracks=[
-    { name:'never forget', audio:true }
+    {name:'never forget',file:'song.m4a'},
+    {name:'A Minute Or 2',file:'A_Minute_Or_2.mp3'},
+    {name:'Eye Contact',file:'Eye_Contact.mp3'},
+    {name:'DARK BEACH',file:'DARK_BEACH.mp3'},
+    {name:'FALLING',file:'FALLING.mp3'},
+    {name:"U Weren't Here I Really Miss You",file:'U_Weren_t_Here_I_Really_Miss_You.mp3'},
+    {name:'Softer Cell',file:'Softer_Cell.mp3'}
   ];
-  let beat=60/82, eighth=beat/2;
-  function note(freq,when,duration,kind='triangle',volume=.035){
-    const osc=ctx.createOscillator(), gain=ctx.createGain(), filter=ctx.createBiquadFilter();
-    osc.type=kind; osc.frequency.setValueAtTime(freq,when);
-    filter.type='lowpass'; filter.frequency.setValueAtTime(kind==='sine'?850:(kind==='square'?1050:2100),when);
-    gain.gain.setValueAtTime(.0001,when); gain.gain.exponentialRampToValueAtTime(volume,when+.018);
-    gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
-    osc.connect(filter); filter.connect(gain); gain.connect(master);
-    osc.start(when); osc.stop(when+duration+.03);
-  }
-  function midi(n){return 440*Math.pow(2,(n-69)/12)}
-  function updateLabel(){label.textContent='♫ '+tracks[trackIndex].name;}
-  function tick(){
-    if(!playing)return;
-    const track=tracks[trackIndex], now=ctx.currentTime+.025;
-    const bar=Math.floor(step/8), beatInBar=step%8, m=track.melody[step%track.melody.length];
-    note(midi(m),now,trackIndex===1?.38:.27,track.type,trackIndex===1?.009:.026);
-    if(beatInBar===0){
-      const root=track.bass[bar%track.bass.length];
-      note(midi(root),now,trackIndex===1?1.05:.72,'sine',trackIndex===1?.022:.038);
-      track.chords[bar%track.chords.length].forEach((n,i)=>note(midi(n+12),now+i*.012,trackIndex===1?.9:.62,'triangle',trackIndex===1?.006:.010));
-    }
-    if(beatInBar===4) note(midi(m+12),now+.015,trackIndex===1?.2:.12,'square',trackIndex===1?.0025:.006);
-    step++; timer=setTimeout(tick,eighth*1000);
-  }
-  async function start(){
-    if(tracks[trackIndex].audio){
-      if(ctx) await ctx.suspend();
-      uploadedAudio.volume=Number(volume.value)/100;
-      try { await uploadedAudio.play(); playing=true; button.setAttribute('aria-pressed','true'); button.textContent='Ⅱ'; button.setAttribute('aria-label','Pause music'); }
-      catch(e) { playing=false; button.textContent='▶'; }
-      return;
-    }
-    uploadedAudio.pause();
-    const AudioCtx=window.AudioContext||window.webkitAudioContext;
-    if(!AudioCtx){button.disabled=true;button.textContent='!';return;}
-    if(!ctx){ctx=new AudioCtx();master=ctx.createGain();master.gain.value=Number(volume.value)/100;master.connect(ctx.destination);}
-    await ctx.resume(); playing=true; button.setAttribute('aria-pressed','true'); button.textContent='Ⅱ'; button.setAttribute('aria-label','Pause music'); tick();
-  }
-  function stop(){playing=false;clearTimeout(timer);uploadedAudio.pause();if(ctx)ctx.suspend();button.setAttribute('aria-pressed','false');button.textContent='▶';button.setAttribute('aria-label','Play music');}
-  button.addEventListener('click',()=>{if(playing)stop();else start()});
-  skip.addEventListener('click',()=>{
-    const wasPlaying=playing;
-    playing=false;clearTimeout(timer);uploadedAudio.pause();
-    trackIndex=(trackIndex+1)%tracks.length; step=0; updateLabel();
-    if(wasPlaying) start();
+  const $=q=>document.querySelector(q);
+  const button=$('#lofiToggle'),skip=$('#lofiSkip'),volume=$('#lofiVolume'),label=$('.track-name'),list=$('#songList');
+  const audio=new Audio();
+  audio.preload='metadata';
+  let current=0;
+  const rows=tracks.map((t,i)=>{
+    const row=document.createElement('button');
+    row.type='button';row.className='song-row';
+    row.addEventListener('click',()=>{if(i===current&&!audio.paused){audio.pause();return}if(i!==current)load(i);play()});
+    list.appendChild(row);return row;
   });
-  volume.addEventListener('input',()=>{
-    const v=Number(volume.value)/100;
-    uploadedAudio.volume=v;
-    if(master&&ctx)master.gain.setTargetAtTime(v,ctx.currentTime,.025);
-  });
-  uploadedAudio.addEventListener('ended',()=>{playing=false;button.setAttribute('aria-pressed','false');button.textContent='▶';button.setAttribute('aria-label','Play music');});
-  updateLabel();
+  function refresh(){
+    const on=!audio.paused;
+    button.textContent=on?'Ⅱ':'▶';
+    button.setAttribute('aria-pressed',String(on));
+    button.setAttribute('aria-label',on?'Pause music':'Play music');
+    label.textContent='♫ '+tracks[current].name;
+    rows.forEach((row,i)=>{
+      row.textContent=(i===current&&on?'Ⅱ  ':'▶  ')+tracks[i].name;
+      row.classList.toggle('current',i===current);
+    });
+  }
+  function load(i){current=i;audio.src=tracks[i].file;refresh()}
+  function play(){audio.volume=Number(volume.value)/100;audio.play().catch(refresh)}
+  button.addEventListener('click',()=>{if(audio.paused)play();else audio.pause()});
+  skip.addEventListener('click',()=>{const was=!audio.paused;load((current+1)%tracks.length);if(was)play()});
+  volume.addEventListener('input',()=>{audio.volume=Number(volume.value)/100});
+  audio.addEventListener('play',refresh);
+  audio.addEventListener('pause',refresh);
+  audio.addEventListener('ended',()=>{load((current+1)%tracks.length);play()});
+  load(0);
 })();
 
 </script>
