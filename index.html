@@ -354,6 +354,18 @@ button{cursor:pointer}
 .puff.talking{animation:squish .4s ease-in-out infinite alternate}
 @keyframes squish{to{transform:scale(1.08,.92)}}
 .mallow-play{padding:11px 30px;border:3px solid var(--deep);border-radius:30px;background:#f7d3e0;font-weight:900;font-size:16px}
+.file.game{text-align:center}.file.game svg{width:64px;height:64px;display:block;margin:0 auto}
+.book{position:relative;height:min(440px,100vh - 280px);min-height:180px;perspective:1400px;font-family:Georgia,serif}
+.page{position:absolute;inset:0;overflow:auto;padding:20px 24px;background:var(--white);border:3px solid var(--deep);border-left-width:10px;line-height:1.6;transform-origin:left center;backface-visibility:hidden}
+.page h1,.page h2{margin:0 0 12px;line-height:1.2}
+.page .num{margin:0 0 4px;font-size:13px;color:#647386}
+.page.cover{background:#d6a7c0;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.page.cover h1{font-size:40px}
+.toc{display:block;width:100%;text-align:left;border:0;border-bottom:1px dashed var(--blue2);background:none;padding:6px 0}
+.toc:hover{background:#e8dfef}
+.book-nav{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.book-nav button{border:3px solid var(--deep);background:var(--yellow);padding:8px 12px;font-weight:900}
+.book-nav button:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
@@ -444,11 +456,10 @@ button{cursor:pointer}
   <div class="window" id="games" hidden>
     <div class="titlebar"><span>Games</span><button class="close">×</button></div>
     <div class="window-body file-grid">
-      <button class="file" data-message="WORLD OF WARCRAFT — almost level 60. A future mini-RPG lives here.">★ <span>WoW Forever</span></button>
-      <button class="file" data-message="Two Ironmen, a lot of teamwork, and a lot of learning.">✦ <span>RuneScape</span></button>
-      <button class="file" data-message="A cozy future mini-game slot.">✿ <span>Stardew Valley</span></button>
-      <button class="file" data-message="Rust exists here mostly because you two played it together.">◆ <span>Rust</span></button>
-      <button class="file special" data-message="POP! This one will become a tiny bubble-popping game later.">○ <span>Bubble Pop</span></button>
+      <button class="file game" data-message="WORLD OF WARCRAFT — almost level 60. A future mini-RPG lives here."><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="9" y="0" width="1.02" height="1.02" fill="#454c69"/><rect x="10" y="0" width="1.02" height="1.02" fill="#454c69"/><rect x="11" y="0" width="1.02" height="1.02" fill="#454c69"/><rect x="8" y="1" width="1.02" height="1.02" fill="#454c69"/><rect x="9" y="1" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="10" y="1" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="11" y="1" width="1.02" height="1.02" fill="#454c69"/><rect x="7" y="2" width="1.02" height="1.02" fill="#454c69"/><rect x="8" y="2" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="9" y="2" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="10" y="2" width="1.02" height="1.02" fill="#454c69"/><rect x="6" y="3" width="1.02" height="1.02" fill="#454c69"/><rect x="7" y="3" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="8" y="3" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="9" y="3" width="1.02" height="1.02" fill="#454c69"/><rect x="5" y="4" width="1.02" height="1.02" fill="#454c69"/><rect x="6" y="4" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="7" y="4" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="8" y="4" width="1.02" height="1.02" fill="#454c69"/><rect x="1" y="5" width="1.02" height="1.02" fill="#454c69"/><rect x="4" y="5" width="1.02" height="1.02" fill="#454c69"/><rect x="5" y="5" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="6" y="5" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="7" y="5" width="1.02" height="1.02" fill="#454c69"/><rect x="1" y="6" width="1.02" height="1.02" fill="#454c69"/><rect x="2" y="6" width="1.02" height="1.02" fill="#454c69"/><rect x="3" y="6" width="1.02" height="1.02" fill="#454c69"/><rect x="4" y="6" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="5" y="6" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="6" y="6" width="1.02" height="1.02" fill="#454c69"/><rect x="2" y="7" width="1.02" height="1.02" fill="#454c69"/><rect x="3" y="7" width="1.02" height="1.02" fill="#dfc96f"/><rect x="4" y="7" width="1.02" height="1.02" fill="#dfc96f"/><rect x="5" y="7" width="1.02" height="1.02" fill="#454c69"/><rect x="2" y="8" width="1.02" height="1.02" fill="#454c69"/><rect x="3" y="8" width="1.02" height="1.02" fill="#dfc96f"/><rect x="4" y="8" width="1.02" height="1.02" fill="#dfc96f"/><rect x="5" y="8" width="1.02" height="1.02" fill="#454c69"/><rect x="1" y="9" width="1.02" height="1.02" fill="#454c69"/><rect x="2" y="9" width="1.02" height="1.02" fill="#8b6b55"/><rect x="3" y="9" width="1.02" height="1.02" fill="#454c69"/><rect x="4" y="9" width="1.02" height="1.02" fill="#454c69"/><rect x="5" y="9" width="1.02" height="1.02" fill="#454c69"/><rect x="6" y="9" width="1.02" height="1.02" fill="#454c69"/><rect x="0" y="10" width="1.02" height="1.02" fill="#454c69"/><rect x="1" y="10" width="1.02" height="1.02" fill="#8b6b55"/><rect x="2" y="10" width="1.02" height="1.02" fill="#454c69"/><rect x="0" y="11" width="1.02" height="1.02" fill="#454c69"/><rect x="1" y="11" width="1.02" height="1.02" fill="#454c69"/></svg><span>WoW Forever</span></button>
+      <button class="file game" data-message="Two Ironmen, a lot of teamwork, and a lot of learning."><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="0" width="1.02" height="1.02" fill="#c9675f"/><rect x="6" y="0" width="1.02" height="1.02" fill="#c9675f"/><rect x="4" y="1" width="1.02" height="1.02" fill="#c9675f"/><rect x="5" y="1" width="1.02" height="1.02" fill="#c9675f"/><rect x="3" y="2" width="1.02" height="1.02" fill="#454c69"/><rect x="4" y="2" width="1.02" height="1.02" fill="#454c69"/><rect x="5" y="2" width="1.02" height="1.02" fill="#454c69"/><rect x="6" y="2" width="1.02" height="1.02" fill="#454c69"/><rect x="7" y="2" width="1.02" height="1.02" fill="#454c69"/><rect x="8" y="2" width="1.02" height="1.02" fill="#454c69"/><rect x="2" y="3" width="1.02" height="1.02" fill="#454c69"/><rect x="3" y="3" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="4" y="3" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="5" y="3" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="6" y="3" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="7" y="3" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="8" y="3" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="9" y="3" width="1.02" height="1.02" fill="#454c69"/><rect x="1" y="4" width="1.02" height="1.02" fill="#454c69"/><rect x="2" y="4" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="3" y="4" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="4" y="4" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="5" y="4" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="6" y="4" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="7" y="4" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="8" y="4" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="9" y="4" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="10" y="4" width="1.02" height="1.02" fill="#454c69"/><rect x="1" y="5" width="1.02" height="1.02" fill="#454c69"/><rect x="2" y="5" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="3" y="5" width="1.02" height="1.02" fill="#454c69"/><rect x="4" y="5" width="1.02" height="1.02" fill="#454c69"/><rect x="5" y="5" width="1.02" height="1.02" fill="#454c69"/><rect x="6" y="5" width="1.02" height="1.02" fill="#454c69"/><rect x="7" y="5" width="1.02" height="1.02" fill="#454c69"/><rect x="8" y="5" width="1.02" height="1.02" fill="#454c69"/><rect x="9" y="5" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="10" y="5" width="1.02" height="1.02" fill="#454c69"/><rect x="1" y="6" width="1.02" height="1.02" fill="#454c69"/><rect x="2" y="6" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="3" y="6" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="4" y="6" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="5" y="6" width="1.02" height="1.02" fill="#454c69"/><rect x="6" y="6" width="1.02" height="1.02" fill="#454c69"/><rect x="7" y="6" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="8" y="6" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="9" y="6" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="10" y="6" width="1.02" height="1.02" fill="#454c69"/><rect x="1" y="7" width="1.02" height="1.02" fill="#454c69"/><rect x="2" y="7" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="3" y="7" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="4" y="7" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="5" y="7" width="1.02" height="1.02" fill="#454c69"/><rect x="6" y="7" width="1.02" height="1.02" fill="#454c69"/><rect x="7" y="7" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="8" y="7" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="9" y="7" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="10" y="7" width="1.02" height="1.02" fill="#454c69"/><rect x="1" y="8" width="1.02" height="1.02" fill="#454c69"/><rect x="2" y="8" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="3" y="8" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="4" y="8" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="5" y="8" width="1.02" height="1.02" fill="#454c69"/><rect x="6" y="8" width="1.02" height="1.02" fill="#454c69"/><rect x="7" y="8" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="8" y="8" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="9" y="8" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="10" y="8" width="1.02" height="1.02" fill="#454c69"/><rect x="1" y="9" width="1.02" height="1.02" fill="#454c69"/><rect x="2" y="9" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="3" y="9" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="4" y="9" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="5" y="9" width="1.02" height="1.02" fill="#454c69"/><rect x="6" y="9" width="1.02" height="1.02" fill="#454c69"/><rect x="7" y="9" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="8" y="9" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="9" y="9" width="1.02" height="1.02" fill="#cfe0ea"/><rect x="10" y="9" width="1.02" height="1.02" fill="#454c69"/><rect x="2" y="10" width="1.02" height="1.02" fill="#454c69"/><rect x="3" y="10" width="1.02" height="1.02" fill="#454c69"/><rect x="4" y="10" width="1.02" height="1.02" fill="#454c69"/><rect x="7" y="10" width="1.02" height="1.02" fill="#454c69"/><rect x="8" y="10" width="1.02" height="1.02" fill="#454c69"/><rect x="9" y="10" width="1.02" height="1.02" fill="#454c69"/></svg><span>RuneScape</span></button>
+      <button class="file game" data-message="A cozy future mini-game slot."><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="1.02" height="1.02" fill="#9fbd92"/><rect x="2" y="1" width="1.02" height="1.02" fill="#9fbd92"/><rect x="9" y="1" width="1.02" height="1.02" fill="#9fbd92"/><rect x="10" y="1" width="1.02" height="1.02" fill="#9fbd92"/><rect x="0" y="2" width="1.02" height="1.02" fill="#9fbd92"/><rect x="1" y="2" width="1.02" height="1.02" fill="#9fbd92"/><rect x="2" y="2" width="1.02" height="1.02" fill="#9fbd92"/><rect x="3" y="2" width="1.02" height="1.02" fill="#9fbd92"/><rect x="8" y="2" width="1.02" height="1.02" fill="#9fbd92"/><rect x="9" y="2" width="1.02" height="1.02" fill="#9fbd92"/><rect x="10" y="2" width="1.02" height="1.02" fill="#9fbd92"/><rect x="11" y="2" width="1.02" height="1.02" fill="#9fbd92"/><rect x="1" y="3" width="1.02" height="1.02" fill="#9fbd92"/><rect x="2" y="3" width="1.02" height="1.02" fill="#9fbd92"/><rect x="3" y="3" width="1.02" height="1.02" fill="#9fbd92"/><rect x="4" y="3" width="1.02" height="1.02" fill="#9fbd92"/><rect x="7" y="3" width="1.02" height="1.02" fill="#9fbd92"/><rect x="8" y="3" width="1.02" height="1.02" fill="#9fbd92"/><rect x="9" y="3" width="1.02" height="1.02" fill="#9fbd92"/><rect x="10" y="3" width="1.02" height="1.02" fill="#9fbd92"/><rect x="3" y="4" width="1.02" height="1.02" fill="#9fbd92"/><rect x="4" y="4" width="1.02" height="1.02" fill="#9fbd92"/><rect x="5" y="4" width="1.02" height="1.02" fill="#454c69"/><rect x="6" y="4" width="1.02" height="1.02" fill="#454c69"/><rect x="7" y="4" width="1.02" height="1.02" fill="#9fbd92"/><rect x="8" y="4" width="1.02" height="1.02" fill="#9fbd92"/><rect x="5" y="5" width="1.02" height="1.02" fill="#9fbd92"/><rect x="6" y="5" width="1.02" height="1.02" fill="#9fbd92"/><rect x="3" y="6" width="1.02" height="1.02" fill="#454c69"/><rect x="4" y="6" width="1.02" height="1.02" fill="#454c69"/><rect x="5" y="6" width="1.02" height="1.02" fill="#9fbd92"/><rect x="6" y="6" width="1.02" height="1.02" fill="#9fbd92"/><rect x="7" y="6" width="1.02" height="1.02" fill="#454c69"/><rect x="8" y="6" width="1.02" height="1.02" fill="#454c69"/><rect x="2" y="7" width="1.02" height="1.02" fill="#454c69"/><rect x="3" y="7" width="1.02" height="1.02" fill="#fffdf3"/><rect x="4" y="7" width="1.02" height="1.02" fill="#fffdf3"/><rect x="5" y="7" width="1.02" height="1.02" fill="#fffdf3"/><rect x="6" y="7" width="1.02" height="1.02" fill="#fffdf3"/><rect x="7" y="7" width="1.02" height="1.02" fill="#fffdf3"/><rect x="8" y="7" width="1.02" height="1.02" fill="#fffdf3"/><rect x="9" y="7" width="1.02" height="1.02" fill="#454c69"/><rect x="2" y="8" width="1.02" height="1.02" fill="#454c69"/><rect x="3" y="8" width="1.02" height="1.02" fill="#fffdf3"/><rect x="4" y="8" width="1.02" height="1.02" fill="#fffdf3"/><rect x="5" y="8" width="1.02" height="1.02" fill="#fffdf3"/><rect x="6" y="8" width="1.02" height="1.02" fill="#fffdf3"/><rect x="7" y="8" width="1.02" height="1.02" fill="#fffdf3"/><rect x="8" y="8" width="1.02" height="1.02" fill="#fffdf3"/><rect x="9" y="8" width="1.02" height="1.02" fill="#454c69"/><rect x="3" y="9" width="1.02" height="1.02" fill="#454c69"/><rect x="4" y="9" width="1.02" height="1.02" fill="#fffdf3"/><rect x="5" y="9" width="1.02" height="1.02" fill="#fffdf3"/><rect x="6" y="9" width="1.02" height="1.02" fill="#fffdf3"/><rect x="7" y="9" width="1.02" height="1.02" fill="#fffdf3"/><rect x="8" y="9" width="1.02" height="1.02" fill="#454c69"/><rect x="4" y="10" width="1.02" height="1.02" fill="#454c69"/><rect x="5" y="10" width="1.02" height="1.02" fill="#fffdf3"/><rect x="6" y="10" width="1.02" height="1.02" fill="#fffdf3"/><rect x="7" y="10" width="1.02" height="1.02" fill="#454c69"/><rect x="5" y="11" width="1.02" height="1.02" fill="#454c69"/><rect x="6" y="11" width="1.02" height="1.02" fill="#454c69"/></svg><span>Stardew Valley</span></button>
+      <button class="file game" data-message="Rust exists here mostly because you two played it together."><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="0" width="1.02" height="1.02" fill="#c9675f"/><rect x="5" y="1" width="1.02" height="1.02" fill="#c9675f"/><rect x="6" y="1" width="1.02" height="1.02" fill="#c9675f"/><rect x="4" y="2" width="1.02" height="1.02" fill="#c9675f"/><rect x="5" y="2" width="1.02" height="1.02" fill="#c9675f"/><rect x="6" y="2" width="1.02" height="1.02" fill="#c9675f"/><rect x="8" y="2" width="1.02" height="1.02" fill="#c9675f"/><rect x="3" y="3" width="1.02" height="1.02" fill="#c9675f"/><rect x="4" y="3" width="1.02" height="1.02" fill="#c9675f"/><rect x="5" y="3" width="1.02" height="1.02" fill="#e59a62"/><rect x="6" y="3" width="1.02" height="1.02" fill="#e59a62"/><rect x="7" y="3" width="1.02" height="1.02" fill="#c9675f"/><rect x="8" y="3" width="1.02" height="1.02" fill="#c9675f"/><rect x="3" y="4" width="1.02" height="1.02" fill="#c9675f"/><rect x="4" y="4" width="1.02" height="1.02" fill="#e59a62"/><rect x="5" y="4" width="1.02" height="1.02" fill="#e59a62"/><rect x="6" y="4" width="1.02" height="1.02" fill="#e59a62"/><rect x="7" y="4" width="1.02" height="1.02" fill="#c9675f"/><rect x="8" y="4" width="1.02" height="1.02" fill="#c9675f"/><rect x="2" y="5" width="1.02" height="1.02" fill="#c9675f"/><rect x="3" y="5" width="1.02" height="1.02" fill="#e59a62"/><rect x="4" y="5" width="1.02" height="1.02" fill="#e59a62"/><rect x="5" y="5" width="1.02" height="1.02" fill="#dfc96f"/><rect x="6" y="5" width="1.02" height="1.02" fill="#e59a62"/><rect x="7" y="5" width="1.02" height="1.02" fill="#e59a62"/><rect x="8" y="5" width="1.02" height="1.02" fill="#c9675f"/><rect x="9" y="5" width="1.02" height="1.02" fill="#c9675f"/><rect x="2" y="6" width="1.02" height="1.02" fill="#c9675f"/><rect x="3" y="6" width="1.02" height="1.02" fill="#e59a62"/><rect x="4" y="6" width="1.02" height="1.02" fill="#dfc96f"/><rect x="5" y="6" width="1.02" height="1.02" fill="#dfc96f"/><rect x="6" y="6" width="1.02" height="1.02" fill="#dfc96f"/><rect x="7" y="6" width="1.02" height="1.02" fill="#e59a62"/><rect x="8" y="6" width="1.02" height="1.02" fill="#e59a62"/><rect x="9" y="6" width="1.02" height="1.02" fill="#c9675f"/><rect x="2" y="7" width="1.02" height="1.02" fill="#c9675f"/><rect x="3" y="7" width="1.02" height="1.02" fill="#e59a62"/><rect x="4" y="7" width="1.02" height="1.02" fill="#dfc96f"/><rect x="5" y="7" width="1.02" height="1.02" fill="#dfc96f"/><rect x="6" y="7" width="1.02" height="1.02" fill="#dfc96f"/><rect x="7" y="7" width="1.02" height="1.02" fill="#dfc96f"/><rect x="8" y="7" width="1.02" height="1.02" fill="#e59a62"/><rect x="9" y="7" width="1.02" height="1.02" fill="#c9675f"/><rect x="3" y="8" width="1.02" height="1.02" fill="#c9675f"/><rect x="4" y="8" width="1.02" height="1.02" fill="#dfc96f"/><rect x="5" y="8" width="1.02" height="1.02" fill="#dfc96f"/><rect x="6" y="8" width="1.02" height="1.02" fill="#dfc96f"/><rect x="7" y="8" width="1.02" height="1.02" fill="#dfc96f"/><rect x="8" y="8" width="1.02" height="1.02" fill="#c9675f"/><rect x="1" y="9" width="1.02" height="1.02" fill="#8b6b55"/><rect x="2" y="9" width="1.02" height="1.02" fill="#8b6b55"/><rect x="3" y="9" width="1.02" height="1.02" fill="#8b6b55"/><rect x="5" y="9" width="1.02" height="1.02" fill="#dfc96f"/><rect x="6" y="9" width="1.02" height="1.02" fill="#dfc96f"/><rect x="8" y="9" width="1.02" height="1.02" fill="#8b6b55"/><rect x="9" y="9" width="1.02" height="1.02" fill="#8b6b55"/><rect x="10" y="9" width="1.02" height="1.02" fill="#8b6b55"/><rect x="3" y="10" width="1.02" height="1.02" fill="#8b6b55"/><rect x="4" y="10" width="1.02" height="1.02" fill="#8b6b55"/><rect x="5" y="10" width="1.02" height="1.02" fill="#8b6b55"/><rect x="6" y="10" width="1.02" height="1.02" fill="#8b6b55"/><rect x="7" y="10" width="1.02" height="1.02" fill="#8b6b55"/><rect x="8" y="10" width="1.02" height="1.02" fill="#8b6b55"/><rect x="1" y="11" width="1.02" height="1.02" fill="#8b6b55"/><rect x="2" y="11" width="1.02" height="1.02" fill="#8b6b55"/><rect x="3" y="11" width="1.02" height="1.02" fill="#8b6b55"/><rect x="8" y="11" width="1.02" height="1.02" fill="#8b6b55"/><rect x="9" y="11" width="1.02" height="1.02" fill="#8b6b55"/><rect x="10" y="11" width="1.02" height="1.02" fill="#8b6b55"/></svg><span>Rust</span></button>
     </div>
   </div>
 
@@ -461,11 +472,9 @@ button{cursor:pointer}
 
   <div class="window" id="story" hidden>
     <div class="titlebar"><span>Our Story</span><button class="close">×</button></div>
-    <div class="window-body story">
-      <p class="chapter">CHAPTER 01</p>
-      <h1>The Lurker</h1>
-      <p>Somewhere online, two people who had never met were about to become very important to each other.</p>
-      <button class="story-button" id="storyNext">continue →</button>
+    <div class="window-body book-body">
+      <div class="book" id="book"><div class="page" id="page"></div></div>
+      <div class="book-nav"><button type="button" id="bookBack">← back</button><button type="button" id="bookToc">contents</button><button type="button" id="bookNext">forward →</button></div>
     </div>
   </div>
 
@@ -916,6 +925,201 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')viewer.hidden=true})
   audio.addEventListener('pause',()=>set(false));
   audio.addEventListener('ended',()=>set(false));
   new MutationObserver(()=>{if($('mallow').hidden){audio.pause();audio.currentTime=0}}).observe($('mallow'),{attributes:true,attributeFilter:['hidden']});
+})();
+
+/* Our Story book. Edit the chapters here: each has a title and a list of paragraphs. */
+const chapters=[
+ {
+  "title": "The Lurker",
+  "text": [
+   "Before either of you knew what was coming, you were two people living separate lives.",
+   "You were a quiet lurker in a Discord community. You noticed him and began exchanging pictures back and forth, although neither of you was really talking much yet.",
+   "He sent you a friend request. You already had a little crush on him, so instead of accepting immediately, you deliberately waited until the next day because you wanted to make him wait a little."
+  ]
+ },
+ {
+  "title": "Alice Glass",
+  "text": [
+   "After accepting, you noticed an Alice Glass picture on his Discord banner. You liked his profile because of it and told him you felt like you two might be similar.",
+   "You were shy. You talked for a little while and then intentionally stopped because you wanted to leave him wanting more."
+  ]
+ },
+ {
+  "title": "Day 2",
+  "text": [
+   "The next day, you noticed him playing a very niche song you'd never seen anyone else playing. It gave you a reason to talk to him again.",
+   "You ended up texting for more than 12 hours straight, learning a huge amount about each other. He eventually started calling this 'Day 2.'"
+  ]
+ },
+ {
+  "title": "The Voice Behind the Screen",
+  "text": [
+   "You watched a movie together. He stayed muted in the call while you talked. You were extremely nervous but tried to act calm and normal.",
+   "He found it surprising that you were talking to him while he was muted, but he was interested. You remember not wanting the movie to end."
+  ]
+ },
+ {
+  "title": "The Mystery",
+  "text": [
+   "You sent him a picture of your legs underneath the covers before going to sleep, which he thought was silly.",
+   "Later, he sent you a picture from one of his daily walks showing the sun and a paved path. You turned it into a mystery and tried to figure out where he lived using reverse-image searches, Google, and questions.",
+   "He enjoyed teasing you with clues. Eventually, he revealed that he was from Kuwait. You were from America."
+  ]
+ },
+ {
+  "title": "The Marshmallow Voice",
+  "text": [
+   "He eventually sent you a voice message of himself laughing. You told him he had a 'marshmallow voice.'",
+   "He still remembers your reaction and brings it up to this day."
+  ]
+ },
+ {
+  "title": "Three Hours",
+  "text": [
+   "By this point, you were developing very strong feelings and wanted to tell him you loved him.",
+   "You discovered a major difference in your future goals: you wanted children and he did not. You had an emotional call, and you cried.",
+   "You stayed silent together for three hours listening to the same sad song over and over. You knew the difference could hurt someday, but decided you wanted to be together anyway.",
+   "You chose each other, fell in love, and began saying 'I love you.'"
+  ]
+ },
+ {
+  "title": "Ironmen",
+  "text": [
+   "You started playing RuneScape together as Ironmen. He taught you how to play.",
+   "You played every day for about two months. While learning the game, you were also learning how to communicate, solve problems, and work together."
+  ]
+ },
+ {
+  "title": "The Hard Part",
+  "text": [
+   "The relationship was not perfect. The following months included mistakes, hurt, and things that damaged your trust.",
+   "He made mistakes and you were hurt, but you stayed together."
+  ]
+ },
+ {
+  "title": "August",
+  "text": [
+   "Around August 2026, about a year and a month after you started dating, he made a major positive change.",
+   "Something shifted in the relationship. Since then, you feel that your lives have changed in ways that are difficult to describe.",
+   "You learned that you can get through almost anything together. You rebuilt something stronger from the difficult period."
+  ]
+ },
+ {
+  "title": "A Year and a Half Together",
+  "text": [
+   "By the end of 2026, you have been together for about a year and a half.",
+   "You spend essentially your entire waking life together. You are on call while you sleep, eat, shower, play games, watch shows, and do everyday things.",
+   "You have built an entire routine around being together despite being physically apart."
+  ]
+ },
+ {
+  "title": "A Normal Workday",
+  "text": [
+   "He works a corporate job in Kuwait Sunday through Thursday, and you have adjusted your schedule around Kuwait time.",
+   "He wakes you softly by saying your name. You wake up slowly. He often immediately becomes overwhelmed with love and tells you how much he loves you.",
+   "He gets ready for work, sprays a ridiculous amount of cologne, usually skips breakfast, and drives to work while you stay on the call. You recognize sounds such as when he enters the parking garage.",
+   "At work, you mute and text while he works. He comes home for a two-hour lunch break, you finally get to talk, and then he returns to work.",
+   "After work, you watch a show or movie together, play games, and eventually fall asleep together."
+  ]
+ },
+ {
+  "title": "The Team",
+  "text": [
+   "You have played RuneScape, Rust, Stardew Valley, and World of Warcraft together.",
+   "WoW has become one of the biggest parts of your everyday life. You are almost level 60.",
+   "Reaching that level represents more than the game. You rely heavily on communication, patience, teamwork, and understanding. You have worked hard to become a team."
+  ]
+ },
+ {
+  "title": "Our Little World",
+  "text": [
+   "You have your own inside jokes. You call him autistic, cute, and Indian. He calls you a baby and secretly evil.",
+   "You tell him he is allowed one cringe pass per day.",
+   "You love watching Love Is Blind together. You listen to music through Spotify Jams, love Crystal Castles, and Spotify says your music tastes are 92% matching."
+  ]
+ },
+ {
+  "title": "Learning What Home Feels Like",
+  "text": [
+   "You do not have family or friends around you, so holidays can be especially lonely.",
+   "He noticed how important American holidays are to you. Even though he is not from America, he began learning about your holidays and taking them seriously.",
+   "Around Halloween, he encouraged Halloween-themed movies. Around Thanksgiving, you started watching Christmas movies to get into the Christmas spirit.",
+   "His effort makes you incredibly happy and less alone. You feel more at home."
+  ]
+ },
+ {
+  "title": "His Birthday",
+  "text": [
+   "His birthday was at the beginning of December. You went all out in WoW Forever.",
+   "You gave him many gifts in-game, wrote him a heartfelt birthday letter, and spread gifts throughout the day because you wanted him to feel happy all day long.",
+   "You also made funny videos of him. It meant a lot to him."
+  ]
+ },
+ {
+  "title": "Christmas",
+  "text": [
+   "Christmas was difficult because you felt alone again.",
+   "Even so, he tried to make it special for you, and you got through it together."
+  ]
+ },
+ {
+  "title": "The Two of Us",
+  "text": [
+   "All the little things come together: Discord, the friend request, Alice Glass, the 12-hour conversation, the mystery photograph, Kuwait, the marshmallow voice, the movie, the three-hour sad song, difficult conversations, RuneScape, the hard months, August, WoW, Love Is Blind, Spotify Jams, Crystal Castles, the 92%, Halloween, Christmas, and birthday gifts.",
+   "The recurring idea is simple: you keep choosing each other."
+  ]
+ },
+ {
+  "title": "What's Next",
+  "text": [
+   "Your story is not finished. You hope that one day he will fly to America, then you will fly together to Kuwait.",
+   "You hope to move there, get married, and eventually have a home together in Minnesota, possibly near a lake.",
+   "You imagine swimming, hiking, playing games together on your PCs, celebrating holidays, cooking food from scratch, going to the Minnesota State Fair, building a home, and hopefully having two children.",
+   "This is the future you dream about together."
+  ]
+ },
+ {
+  "title": "The Story Isn't Over",
+  "text": [
+   "The story should not end with 'and they lived happily ever after,' because you are still living it.",
+   "You started as two strangers on Discord. Somehow, he became your favorite person.",
+   "You have had easy days and very hard days. You have made mistakes, learned, grown, and built something together.",
+   "You're almost level 60, but you're nowhere near the end.",
+   "There are still places to go, holidays to celebrate, games to play, songs to listen to, and ordinary days to turn into memories.",
+   "The central idea: whatever comes next, you want to do it together."
+  ]
+ }
+];
+(()=>{
+  const $=id=>document.getElementById(id),book=$('book'),page=$('page');
+  const last=chapters.length+1; /* 0 cover, 1 contents, then chapters */
+  let at=0,flipping=false;
+  const add=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;page.appendChild(e);return e};
+  function render(){
+    page.textContent='';page.className='page';page.scrollTop=0;
+    if(at===0){page.className='page cover';add('h1','Our Story');add('p','a book about us')}
+    else if(at===1){add('h2','Contents');chapters.forEach((c,i)=>{const b=add('button',(i+1)+'. '+c.title,'toc');b.type='button';b.addEventListener('click',()=>go(i+2))})}
+    else{const c=chapters[at-2];add('p','Chapter '+(at-1),'num');add('h2',c.title);c.text.forEach(t=>add('p',t))}
+    $('bookBack').disabled=at===0;$('bookNext').disabled=at===last;
+  }
+  function go(to){
+    if(flipping||to===at||to<0||to>last)return;
+    const forward=to>at;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){at=to;render();return}
+    flipping=true;
+    const sheet=page.cloneNode(true);sheet.removeAttribute('id');
+    const old=page.scrollTop;at=to;
+    if(forward){render();book.appendChild(sheet);sheet.scrollTop=old}
+    else{book.appendChild(sheet);sheet.style.zIndex=0;render();page.style.zIndex=1}
+    const turned={transform:'rotateY(-100deg)',filter:'brightness(.8)'},flat={transform:'rotateY(0deg)',filter:'brightness(1)'};
+    const anim=(forward?sheet:page).animate(forward?[flat,turned]:[turned,flat],{duration:550,easing:'ease-in-out',fill:'forwards'});
+    anim.onfinish=()=>{sheet.remove();anim.cancel();page.style.zIndex='';flipping=false};
+  }
+  $('bookBack').addEventListener('click',()=>go(at-1));
+  $('bookNext').addEventListener('click',()=>go(at+1));
+  $('bookToc').addEventListener('click',()=>go(1));
+  document.addEventListener('keydown',e=>{if($('story').hidden)return;if(e.key==='ArrowRight')go(at+1);if(e.key==='ArrowLeft')go(at-1)});
+  render();
 })();
 </script>
 </body>
