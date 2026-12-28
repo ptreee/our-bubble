@@ -374,7 +374,7 @@ button{cursor:pointer}
 .tabs{position:absolute;right:2px;top:30px;display:flex;flex-direction:column;gap:10px}
 .tabs button{writing-mode:vertical-rl;width:44px;padding:16px 8px;border:0;border-radius:0 12px 12px 0;background:var(--yellow);font-weight:900;color:var(--deep)}
 .tabs button+button{background:#b9d9ea}
-.ribbon{position:absolute;bottom:0;left:18%;height:42px;padding:6px 16px 14px;border:0;background:#d9687f;color:#fff;font-weight:900;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
+.ribbon{position:absolute;bottom:0;left:18%;height:42px;padding:6px 16px 14px;border:0;background:#d9687f;color:#fff;font-weight:900;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);z-index:6;filter:drop-shadow(0 3px 0 rgba(49,80,106,.25));transform:translateY(38px)}
 .stage button:disabled{opacity:.4;cursor:default}
 #measure{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;font-family:Georgia,serif}
 .start-bubble{width:30px;height:30px;display:block}
@@ -942,28 +942,28 @@ const chapters=[
   ]
  },
  {
-  "title": "Alice Glass",
+  "title": "Niche",
   "text": [
    "After accepting, you noticed an Alice Glass picture on his Discord banner. You liked his profile because of it and told him you felt like you two might be similar.",
    "You were shy. You talked for a little while and then intentionally stopped because you wanted to leave him wanting more."
   ]
  },
  {
-  "title": "Day 2",
+  "title": "Day Two",
   "text": [
    "The next day, you noticed him playing a very niche song you'd never seen anyone else playing. It gave you a reason to talk to him again.",
    "You ended up texting for more than 12 hours straight, learning a huge amount about each other. He eventually started calling this 'Day 2.'"
   ]
  },
  {
-  "title": "The Voice Behind the Screen",
+  "title": "Movie Night",
   "text": [
    "You watched a movie together. He stayed muted in the call while you talked. You were extremely nervous but tried to act calm and normal.",
    "He found it surprising that you were talking to him while he was muted, but he was interested. You remember not wanting the movie to end."
   ]
  },
  {
-  "title": "The Mystery",
+  "title": "Mystery",
   "text": [
    "You sent him a picture of your legs underneath the covers before going to sleep, which he thought was silly.",
    "Later, he sent you a picture from one of his daily walks showing the sun and a paved path. You turned it into a mystery and tried to figure out where he lived using reverse-image searches, Google, and questions.",
@@ -971,14 +971,14 @@ const chapters=[
   ]
  },
  {
-  "title": "The Marshmallow Voice",
+  "title": "Marshmallow",
   "text": [
    "He eventually sent you a voice message of himself laughing. You told him he had a 'marshmallow voice.'",
    "He still remembers your reaction and brings it up to this day."
   ]
  },
  {
-  "title": "Three Hours",
+  "title": "Love or Leave",
   "text": [
    "By this point, you were developing very strong feelings and wanted to tell him you loved him.",
    "You discovered a major difference in your future goals: you wanted children and he did not. You had an emotional call, and you cried.",
@@ -987,21 +987,21 @@ const chapters=[
   ]
  },
  {
-  "title": "Ironmen",
+  "title": "Ironman",
   "text": [
    "You started playing RuneScape together as Ironmen. He taught you how to play.",
    "You played every day for about two months. While learning the game, you were also learning how to communicate, solve problems, and work together."
   ]
  },
  {
-  "title": "The Hard Part",
+  "title": "Hard Beginnings",
   "text": [
    "The relationship was not perfect. The following months included mistakes, hurt, and things that damaged your trust.",
    "He made mistakes and you were hurt, but you stayed together."
   ]
  },
  {
-  "title": "August",
+  "title": "New Beginnings",
   "text": [
    "Around August 2026, about a year and a month after you started dating, he made a major positive change.",
    "Something shifted in the relationship. Since then, you feel that your lives have changed in ways that are difficult to describe.",
@@ -1009,7 +1009,7 @@ const chapters=[
   ]
  },
  {
-  "title": "A Year and a Half Together",
+  "title": "Year & A Half Later",
   "text": [
    "By the end of 2026, you have been together for about a year and a half.",
    "You spend essentially your entire waking life together. You are on call while you sleep, eat, shower, play games, watch shows, and do everyday things.",
@@ -1017,7 +1017,7 @@ const chapters=[
   ]
  },
  {
-  "title": "A Normal Workday",
+  "title": "Our Days",
   "text": [
    "He works a corporate job in Kuwait Sunday through Thursday, and you have adjusted your schedule around Kuwait time.",
    "He wakes you softly by saying your name. You wake up slowly. He often immediately becomes overwhelmed with love and tells you how much he loves you.",
@@ -1027,7 +1027,7 @@ const chapters=[
   ]
  },
  {
-  "title": "The Team",
+  "title": "Dynamic Duo",
   "text": [
    "You have played RuneScape, Rust, Stardew Valley, and World of Warcraft together.",
    "WoW has become one of the biggest parts of your everyday life. You are almost level 60.",
@@ -1035,7 +1035,7 @@ const chapters=[
   ]
  },
  {
-  "title": "Our Little World",
+  "title": "Our Bubble",
   "text": [
    "You have your own inside jokes. You call him autistic, cute, and Indian. He calls you a baby and secretly evil.",
    "You tell him he is allowed one cringe pass per day.",
@@ -1043,7 +1043,7 @@ const chapters=[
   ]
  },
  {
-  "title": "Learning What Home Feels Like",
+  "title": "Home",
   "text": [
    "You do not have family or friends around you, so holidays can be especially lonely.",
    "He noticed how important American holidays are to you. Even though he is not from America, he began learning about your holidays and taking them seriously.",
@@ -1052,7 +1052,7 @@ const chapters=[
   ]
  },
  {
-  "title": "His Birthday",
+  "title": "Birthday",
   "text": [
    "His birthday was at the beginning of December. You went all out in WoW Forever.",
    "You gave him many gifts in-game, wrote him a heartfelt birthday letter, and spread gifts throughout the day because you wanted him to feel happy all day long.",
@@ -1060,21 +1060,21 @@ const chapters=[
   ]
  },
  {
-  "title": "Christmas",
+  "title": "Holidays",
   "text": [
    "Christmas was difficult because you felt alone again.",
    "Even so, he tried to make it special for you, and you got through it together."
   ]
  },
  {
-  "title": "The Two of Us",
+  "title": "Me & You",
   "text": [
    "All the little things come together: Discord, the friend request, Alice Glass, the 12-hour conversation, the mystery photograph, Kuwait, the marshmallow voice, the movie, the three-hour sad song, difficult conversations, RuneScape, the hard months, August, WoW, Love Is Blind, Spotify Jams, Crystal Castles, the 92%, Halloween, Christmas, and birthday gifts.",
    "The recurring idea is simple: you keep choosing each other."
   ]
  },
  {
-  "title": "What's Next",
+  "title": "What's Next?",
   "text": [
    "Your story is not finished. You hope that one day he will fly to America, then you will fly together to Kuwait.",
    "You hope to move there, get married, and eventually have a home together in Minnesota, possibly near a lake.",
@@ -1083,7 +1083,7 @@ const chapters=[
   ]
  },
  {
-  "title": "The Story Isn't Over",
+  "title": "Just The Beginning",
   "text": [
    "The story should not end with 'and they lived happily ever after,' because you are still living it.",
    "You started as two strangers on Discord. Somehow, he became your favorite person.",
