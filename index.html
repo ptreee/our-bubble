@@ -592,6 +592,41 @@ document.addEventListener("click",e=>{
   if(button&&!button.disabled&&!button.classList.contains("close"))clickThock();
 },true);
 
+/* A soft, rounded bubble-thock for closing windows: low plup + a tiny damped squish. */
+function closeBubbleSound(){
+  try{
+    audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    const t=audioCtx.currentTime;
+
+    const body=audioCtx.createOscillator(), bodyGain=audioCtx.createGain();
+    const bodyFilter=audioCtx.createBiquadFilter();
+    body.type="sine";
+    body.frequency.setValueAtTime(138,t);
+    body.frequency.exponentialRampToValueAtTime(66,t+.082);
+    bodyFilter.type="lowpass"; bodyFilter.frequency.value=420;
+    bodyGain.gain.setValueAtTime(.0001,t);
+    bodyGain.gain.exponentialRampToValueAtTime(.13,t+.004);
+    bodyGain.gain.exponentialRampToValueAtTime(.0001,t+.105);
+    body.connect(bodyFilter).connect(bodyGain).connect(audioCtx.destination);
+    body.start(t); body.stop(t+.11);
+
+    const noise=audioCtx.createBufferSource();
+    const buffer=audioCtx.createBuffer(1,Math.floor(audioCtx.sampleRate*.032),audioCtx.sampleRate);
+    const data=buffer.getChannelData(0);
+    for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,3);
+    const filter=audioCtx.createBiquadFilter();
+    filter.type="bandpass"; filter.frequency.value=620; filter.Q.value=.8;
+    const noiseGain=audioCtx.createGain();
+    noiseGain.gain.setValueAtTime(.0001,t);
+    noiseGain.gain.exponentialRampToValueAtTime(.026,t+.002);
+    noiseGain.gain.exponentialRampToValueAtTime(.0001,t+.034);
+    noise.buffer=buffer;
+    noise.connect(filter).connect(noiseGain).connect(audioCtx.destination);
+    noise.start(t);
+  }catch(e){}
+}
+
 function makeBurst(closeButton){
   /* Anchor the pixel burst directly over the close control, not the window center. */
   const r=closeButton.getBoundingClientRect();
@@ -604,7 +639,7 @@ function makeBurst(closeButton){
 document.querySelectorAll(".close").forEach(btn=>{
   btn.addEventListener("click",e=>{
     const win=e.currentTarget.closest(".window");
-    makeBurst(e.currentTarget); popSound(); win.hidden=true;
+    makeBurst(e.currentTarget); closeBubbleSound(); win.hidden=true;
   });
 });
 
@@ -727,7 +762,7 @@ setInterval(spawnBubble,3000);
   const volume=document.querySelector('#lofiVolume');
   const label=document.querySelector('.track-name');
   let ctx=null, master=null, timer=null, step=0, playing=false, trackIndex=0;
-  const uploadedAudio=new Audio('never forget.mp3');
+  const uploadedAudio=new Audio('song.m4a');
   uploadedAudio.preload='metadata';
   const tracks=[
     { name:'never forget', audio:true }
